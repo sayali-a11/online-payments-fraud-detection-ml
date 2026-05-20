@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Fraud Detection System
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-panel">
+
+            <h1>
+                💳 AI Fraud Detection System
+            </h1>
+
+            <p>
+
+                Advanced Machine Learning based online
+                payment fraud detection platform for
+                identifying suspicious financial
+                transactions in real-time.
+
+            </p>
+
+            <div class="feature-box">
+                ⚡ Real-Time Fraud Detection
+            </div>
+
+            <div class="feature-box">
+                🤖 Machine Learning Prediction
+            </div>
+
+            <div class="feature-box">
+                🔐 Secure Transaction Monitoring
+            </div>
+
+            <div class="feature-box">
+                📊 Smart Risk Assessment
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-panel">
+
+            <h2>
+                Transaction Analysis
+            </h2>
+
+            <form
+                action="/predict"
+                method="POST"
+            >
+
+                <!-- STEP -->
+
+                <input
+                    type="number"
+                    step="any"
+                    name="step"
+                    placeholder="Transaction Step"
+                    required
+                >
+
+                <!-- TYPE -->
+
+                <select
+                    name="type"
+                    required
+                >
+
+                    <option value="">
+                        Select Transaction Type
+                    </option>
+
+                    <option value="PAYMENT">
+                        PAYMENT
+                    </option>
+
+                    <option value="TRANSFER">
+                        TRANSFER
+                    </option>
+
+                    <option value="CASH_OUT">
+                        CASH_OUT
+                    </option>
+
+                    <option value="DEBIT">
+                        DEBIT
+                    </option>
+
+                    <option value="CASH_IN">
+                        CASH_IN
+                    </option>
+
+                </select>
+
+                <!-- AMOUNT -->
+
+                <input
+                    type="number"
+                    step="any"
+                    name="amount"
+                    placeholder="Transaction Amount"
+                    required
+                >
+
+                <!-- SENDER BALANCE -->
+
+                <input
+                    type="number"
+                    step="any"
+                    name="oldbalanceOrg"
+                    placeholder="Old Sender Balance"
+                    required
+                >
+
+                <input
+                    type="number"
+                    step="any"
+                    name="newbalanceOrig"
+                    placeholder="New Sender Balance"
+                    required
+                >
+
+                <!-- RECEIVER BALANCE -->
+
+                <input
+                    type="number"
+                    step="any"
+                    name="oldbalanceDest"
+                    placeholder="Old Receiver Balance"
+                    required
+                >
+
+                <input
+                    type="number"
+                    step="any"
+                    name="newbalanceDest"
+                    placeholder="New Receiver Balance"
+                    required
+                >
+
+                <!-- BUTTON -->
+
+                <button type="submit">
+
+                    Predict Fraud
+
+                </button>
+
+            </form>
+
+            <!-- RESULT SECTION -->
+
+            <div class="result-box">
+
+                {% if prediction_text %}
+
+                    <div class="result-section">
+
+                        <h1>
+                            Prediction Result
+                        </h1>
+
+                        <div class="line"></div>
+
+                        <h2>
+                            {{ prediction_text }}
+                        </h2>
+
+                        <h3>
+
+                            Fraud Probability:
+                            {{ probability }}%
+
+                        </h3>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="waiting-section">
+
+                        <img
+                            src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png"
+                            width="120"
+                        >
+
+                        <h2>
+                            Secure Transaction Analysis
+                        </h2>
+
+                        <p>
+
+                            Enter transaction details and
+                            click Predict Fraud to analyze
+                            online payment security.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

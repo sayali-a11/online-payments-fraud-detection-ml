@@ -1,0 +1,22 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Environment Files
+.env
+
+# Dataset Files
+data/
+*.csv
+
+# Model Files
+*.pkl
+*.joblib
+
+# IDE Files
+.idea/
+.vscode/

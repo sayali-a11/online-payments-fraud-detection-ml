@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Fraud Detection Result
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <div class="result-page">
+
+        <div class="result-card">
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/2092/2092663.png"
+                width="120"
+                class="result-image"
+            >
+
+            <h1>
+                Fraud Detection Result
+            </h1>
+
+            <div class="line"></div>
+
+            <h2>
+                {{ prediction_text }}
+            </h2>
+
+            <h3>
+
+                Fraud Probability:
+                {{ probability }}%
+
+            </h3>
+
+            <!-- Progress Bar -->
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    style="width: {{ probability }}%;"
+                >
+
+                </div>
+
+            </div>
+
+            <!-- Analysis Text -->
+
+            {% if probability >= 50 %}
+
+                <p class="analysis-text">
+
+                    Suspicious transaction detected due to
+                    abnormal transaction amount and unusual
+                    balance behavior.
+
+                </p>
+
+            {% else %}
+
+                <p class="analysis-text">
+
+                    Transaction appears normal based on
+                    transaction pattern and balance analysis.
+
+                </p>
+
+            {% endif %}
+
+            <!-- Button -->
+
+            <a href="/">
+
+                <button>
+
+                    Analyze Another Transaction
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
